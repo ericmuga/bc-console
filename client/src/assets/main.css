@@ -1,0 +1,281 @@
+:root {
+  --bc-primary: #0f7173;
+  --bc-primary-light: #1a9ea1;
+  --bc-surface: #1a1f2e;
+  --bc-surface-card: #222838;
+  --bc-surface-raised: #2a3045;
+  --bc-border: rgba(255,255,255,0.08);
+  --bc-text: #e8eaf0;
+  --bc-text-muted: #8a90a4;
+  --bc-warning: #f59e0b;
+  --bc-warning-bg: rgba(245,158,11,0.12);
+  --bc-warning-border: rgba(245,158,11,0.35);
+  --bc-danger: #ef4444;
+  --bc-danger-bg: rgba(239,68,68,0.10);
+  --bc-success: #22c55e;
+  --bc-success-bg: rgba(34,197,94,0.10);
+  --bc-font: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --bc-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #app {
+  height: 100%;
+  color-scheme: dark;
+  background: var(--bc-surface);
+  color: var(--bc-text);
+  font-family: var(--bc-font);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 3px; }
+
+/* Status badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge-open       { background: rgba(59,130,246,0.15); color: #60a5fa; }
+.badge-confirmed  { background: var(--bc-success-bg); color: var(--bc-success); }
+.badge-invoiced   { background: rgba(139,92,246,0.15); color: #a78bfa; }
+.badge-copy       { background: var(--bc-warning-bg); color: var(--bc-warning); border: 1px solid var(--bc-warning-border); }
+
+/* Copy/warning highlight row */
+.row-copy {
+  background: var(--bc-warning-bg) !important;
+  border-left: 3px solid var(--bc-warning) !important;
+}
+
+/* Card */
+.bc-card {
+  background: var(--bc-surface-card);
+  border: 1px solid var(--bc-border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+/* Mono numbers */
+.mono { font-family: var(--bc-mono); font-size: 13px; }
+
+/* Utility */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.gap-4 { gap: 16px; }
+.mt-2 { margin-top: 8px; }
+.mt-4 { margin-top: 16px; }
+.text-muted { color: var(--bc-text-muted); }
+.text-sm { font-size: 12px; }
+.text-warning { color: var(--bc-warning); }
+.text-success { color: var(--bc-success); }
+.text-danger  { color: var(--bc-danger); }
+.w-full { width: 100%; }
+
+/* Override PrimeVue for dark theme — force all colours so Chrome dark mode can't invert them */
+.p-datatable {
+  color-scheme: dark;
+  background: transparent;
+  color: var(--bc-text);
+}
+.p-datatable .p-datatable-thead > tr > th {
+  background: var(--bc-surface-raised);
+  color: var(--bc-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-color: var(--bc-border);
+}
+.p-datatable .p-datatable-tbody > tr {
+  background: transparent;
+  color: var(--bc-text);
+  border-color: var(--bc-border);
+  transition: background 0.15s;
+}
+.p-datatable .p-datatable-tbody > tr > td {
+  background: transparent;
+  color: var(--bc-text);
+  border-color: var(--bc-border);
+}
+/* Plain dark rows before hover: PrimeVue's light theme gives striped (p-row-odd)
+   rows a bright background that hides the light text. Force every non-hover row
+   to the dark surface — but leave the warning highlight + selected rows alone. */
+.p-datatable .p-datatable-tbody > tr:not(.row-copy):not(.p-datatable-row-selected):not(:hover),
+.p-datatable .p-datatable-tbody > tr:not(.row-copy):not(.p-datatable-row-selected):not(:hover) > td {
+  background: transparent !important;
+  color: var(--bc-text) !important;
+}
+
+/* Selected row: PrimeVue's light theme paints a bright selection band; pin the
+   text to dark-blue so it stays legible (light text was disappearing on it). */
+.p-datatable .p-datatable-tbody > tr.p-datatable-row-selected,
+.p-datatable .p-datatable-tbody > tr.p-datatable-row-selected > td {
+  background: #cfe0f5 !important;
+  color: #102a56 !important;
+}
+
+/* Row hover: light band + dark-blue text so it stays readable even when the
+   hover background renders bright (e.g. under Chrome auto-dark). */
+.p-datatable .p-datatable-tbody > tr:hover,
+.p-datatable .p-datatable-tbody > tr:hover > td {
+  background: #e8eef7;
+  color: #102a56 !important;
+}
+.p-datatable .p-datatable-tfoot > tr > td {
+  background: var(--bc-surface-raised);
+  color: var(--bc-text);
+  border-color: var(--bc-border);
+}
+.p-datatable .p-paginator {
+  background: var(--bc-surface-raised);
+  color: var(--bc-text-muted);
+  border-color: var(--bc-border);
+}
+.p-datatable .p-paginator .p-paginator-page,
+.p-datatable .p-paginator .p-paginator-prev,
+.p-datatable .p-paginator .p-paginator-next,
+.p-datatable .p-paginator .p-paginator-first,
+.p-datatable .p-paginator .p-paginator-last {
+  color: var(--bc-text-muted);
+}
+.p-datatable .p-paginator .p-paginator-page.p-highlight {
+  background: var(--bc-primary);
+  color: #fff;
+}
+
+/* Drawer (right-side panel) — dark background matching app surface */
+.p-drawer {
+  background: var(--bc-surface-card);
+  color: var(--bc-text);
+  border-left: 1px solid var(--bc-border);
+}
+.p-drawer .p-drawer-header {
+  background: var(--bc-surface-raised);
+  color: var(--bc-text);
+  border-bottom: 1px solid var(--bc-border);
+  padding: 14px 18px;
+}
+.p-drawer .p-drawer-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--bc-text);
+}
+.p-drawer .p-drawer-close-button {
+  color: var(--bc-text-muted);
+}
+.p-drawer .p-drawer-close-button:hover {
+  background: var(--bc-surface-card);
+  color: var(--bc-text);
+}
+.p-drawer .p-drawer-content {
+  background: var(--bc-surface-card);
+  color: var(--bc-text);
+  padding: 16px 18px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   GLOBAL DIALOG OVERRIDES
+   PrimeVue Dialog teleports to <body>, so scoped :deep() rules from page
+   components can't reach it. The app sets color-scheme:dark on body, which
+   makes form inputs render in dark mode and content text becomes invisible
+   on the white surface. Force light mode + explicit colors here, globally.
+   ───────────────────────────────────────────────────────────────────────── */
+.p-dialog,
+.p-dialog * {
+  color-scheme: light;
+}
+.p-dialog .p-dialog-header,
+.p-dialog .p-dialog-content,
+.p-dialog .p-dialog-footer {
+  background: #ffffff !important;
+  color: #111827 !important;
+}
+.p-dialog .p-dialog-header {
+  border-bottom: 1px solid #e5e7eb;
+}
+.p-dialog .p-dialog-title { color: #111827 !important; }
+.p-dialog label,
+.p-dialog h1, .p-dialog h2, .p-dialog h3, .p-dialog h4, .p-dialog h5,
+.p-dialog p,
+.p-dialog span,
+.p-dialog strong,
+.p-dialog div { color: #111827; }
+.p-dialog .text-muted, .p-dialog .text-sm.text-muted {
+  color: #6b7280 !important;
+}
+
+/* Form controls inside dialogs — light surface, dark text */
+.p-dialog .p-inputtext,
+.p-dialog .p-inputnumber-input,
+.p-dialog .p-select,
+.p-dialog .p-select-label,
+.p-dialog .p-textarea,
+.p-dialog .p-datepicker-input,
+.p-dialog input[type="text"],
+.p-dialog input[type="number"],
+.p-dialog input[type="tel"],
+.p-dialog input[type="search"],
+.p-dialog textarea {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border-color: #d1d5db !important;
+}
+.p-dialog input::placeholder,
+.p-dialog textarea::placeholder { color: #9ca3af !important; }
+
+/* DataTables inside dialogs */
+.p-dialog .p-datatable-thead > tr > th {
+  background: #f3f4f6 !important;
+  color: #111827 !important;
+  border-color: #e5e7eb !important;
+}
+.p-dialog .p-datatable-tbody > tr {
+  background: #ffffff !important;
+}
+.p-dialog .p-datatable-tbody > tr > td {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border-color: #f3f4f6 !important;
+}
+.p-dialog .p-datatable-tbody > tr:hover > td {
+  background: #f9fafb !important;
+}
+
+/* Select / dropdown panels (also teleported) */
+.p-select-overlay,
+.p-select-list,
+.p-select-option,
+.p-datepicker,
+.p-datepicker-panel,
+.p-autocomplete-overlay,
+.p-popover,
+.p-popover-content {
+  color-scheme: light;
+  background: #ffffff !important;
+  color: #111827 !important;
+}
+.p-select-option { color: #111827 !important; }
+.p-select-option-selected,
+.p-select-option-focus { background: #eff6ff !important; color: #1d4ed8 !important; }
+.p-datepicker-day { color: #111827 !important; }
+
+/* Tooltip stays dark on purpose */
+.p-tooltip-text { background: #111827 !important; color: #fff !important; }
+
+/* Tags inside dialogs */
+.p-dialog .p-tag { color: #fff !important; }

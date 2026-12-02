@@ -1,0 +1,82 @@
+# ---------- Dependencies ----------
+.incident-backups/
+node_modules/
+.pnp
+.pnp.js
+
+# ---------- Build output ----------
+dist/
+build/
+client/dist/
+*.tsbuildinfo
+
+# ---------- Vite / cache ----------
+.vite/
+.cache/
+.eslintcache
+
+# ---------- Environment / secrets (never commit real credentials) ----------
+.env
+.env.local
+.env.*.local
+client/.env
+server/.env
+
+# ---------- Logs ----------
+logs/
+server/logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+/tests/last-run.txt
+/tests/regression-roles-run.txt
+
+# ---------- Generated / printed output (receipts, pricelists, thermal PDFs) ----------
+server/printed/
+*.pdf
+
+# ---------- Ad-hoc data dumps / spreadsheets ----------
+*.xls
+*.xlsx
+*.csv
+
+# ---------- Editor / IDE ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------- Claude / tooling ----------
+.claude/
+.codex
+.tools/
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.tmp-recovery-build/
+RECOVERY*
+
+# Ignore dotfiles and dot-directories at every level, including env templates.
+.*
+# Keep repository ignore/attribute policies versioned.
+!.gitignore
+!.gitattributes
+!.npmrc
+
+.tmp-local-preview/
+
+# AD security review exports
+ad-review-*/
+
+# Database backups and local inspection artifacts
+*.bak
+*.trn
+*.mdf
+*.ndf
+*.ldf
+.local-db-review/
